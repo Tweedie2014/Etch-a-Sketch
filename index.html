@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etch-a-Sketch</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    
+    <h1>Etch-a-Sketch</h1>
+    <div class="pixelContainer"></div>
+    <button class="resetButton">Reset</button>
+
+
+
+
+
+    <script>
+        const pixelContainer = document.querySelector(".pixelContainer")
+        const resetButton = document.querySelector(".resetButton")
+        const widthOfContainer = 512;
+
+        function createPixel(height, width){
+            const div = document.createElement("div");
+            //style
+            div.style.minWidth=width;
+            div.style.minHeight=height;
+            //div.style.outlineWidth="2px";
+            //div.style.outlineColor="black";
+            //div.style.outlineStyle="solid";
+
+            //class
+            div.setAttribute("class", "pixel")
+            
+            pixelContainer.appendChild(div)
+            return div;
+        }
+
+        function drawGrid(pixelCount){
+            console.log("Draw Grid Running")
+
+            //Create pixel
+
+            for(let i = 0; i<(pixelCount*pixelCount); i++){
+            console.log("Creating Pixel")
+            let pixelSize = widthOfContainer / pixelCount + "px";
+            createPixel(pixelSize, pixelSize);
+            }
+            
+            //put on behavior
+            const pixels = document.querySelectorAll(".pixel");
+            pixels.forEach((pixel) => {
+                pixel.addEventListener("mouseover", () => {
+                    pixel.style.backgroundColor="black";
+                })
+            })
+        }
+
+        function eraseGrid(){
+            const pixels = document.querySelectorAll(".pixel");
+            pixels.forEach((pixel) => {
+                pixel.remove();
+            })
+        }
+
+        drawGrid(25)
+
+        resetButton.addEventListener("click", () => {
+            let pixelCount = parseInt(prompt("Resetting... How many pixels do you want there to be?"));
+            if(pixelCount <= 100){
+                eraseGrid();
+                drawGrid(pixelCount);
+            }
+            else{
+                alert("Maximum Pixel Count = 100");
+            }
+        })
+
+
+    </script>
+
+</body>
+</html>
